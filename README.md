@@ -48,3 +48,39 @@ Join our community of developers creating universal apps.
 
 - [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
 - [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+
+---
+
+## Factify-AI setup
+
+### API keys
+
+The app reads its keys from a `.env` file, which is not committed. Copy the template and fill in your own keys:
+
+```bash
+cp .env.example .env
+```
+
+| Variable | Used for |
+|---|---|
+| `EXPO_PUBLIC_COHERE_API_KEY` | Cohere fact-checking (`services/cohereConfig.js`, `app/homescreen/index.jsx`) |
+| `EXPO_PUBLIC_YOUTUBE_API_KEY` | YouTube video details and captions (`app/homescreen/index.jsx`) |
+| `EXPO_PUBLIC_FIREBASE_API_KEY` | Firebase auth and Firestore (`services/firebaseConfig.js`) |
+
+Restart `npx expo start` after changing `.env`.
+
+### Server (`server/`)
+
+A small Express server with one endpoint, `POST /scrape`, that downloads a web page and checks whether a fact appears in its text. It was deployed on Render from the `vivek-1910/HORCRUX` repo.
+
+```bash
+cd server
+npm install
+npm start   # runs on PORT or 3000
+```
+
+Example request:
+
+```bash
+curl -X POST http://localhost:3000/scrape -H "Content-Type: application/json" -d '{"url":"https://example.com","fact":"example"}'
+```
